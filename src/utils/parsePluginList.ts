@@ -55,6 +55,11 @@ export function isForThisDevice(
 	return !entry.devices || entry.devices.includes(isMobile ? "mobile" : "desktop");
 }
 
+// Marked "enabled": false in the list.
+export function isTurnedOff(entry: PluginListEntry): boolean {
+	return entry.enabled === false;
+}
+
 export function parsePluginList(raw: unknown): PluginListEntry[] | null {
 	if (!Array.isArray(raw)) {
 		new Notice(t("list.notArray", { file: PLUGINS_LIST_FILE }));

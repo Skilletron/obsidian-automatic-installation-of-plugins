@@ -56,6 +56,7 @@ export const it: LocaleMessages = {
 		other: "{count} plugin sono previsti solo per altri dispositivi.",
 	},
 	"import.keptOff": "Plugin lasciati disattivati come indicato nell’elenco: {count}.",
+	"import.skippedTurnedOff": "Plugin saltati perché disattivati nell’elenco: {count}.",
 	"import.changed": {
 		one: "{count} plugin installato o aggiornato",
 		many: "{count} plugin installati o aggiornati",
@@ -321,6 +322,9 @@ export const it: LocaleMessages = {
 	"preview.installPinned": "Installerebbe @{version}",
 	"preview.installLatest": "Installerebbe (ultima versione stabile)",
 	"preview.leftOff": ", lasciato disattivato",
+	"preview.turnedOffSkip": "Disattivato nell’elenco; l’importazione lo salta",
+	"preview.turnedOffKept": "Disattivato nell’elenco; l’importazione lo lascia com’è",
+	"preview.notInstalled": "Le impostazioni attendono che il plugin sia installato",
 	"preview.alreadyPinned": "Già alla versione fissata {version}",
 	"preview.wouldChange": "Cambierebbe {from} → {to}",
 	"preview.unknownVersion": "sconosciuta",
@@ -353,6 +357,7 @@ export const it: LocaleMessages = {
 	"preview.badgeRepin": "Cambia versione",
 	"preview.badgeOkPinned": "Versione fissata OK",
 	"preview.badgeOtherDevice": "Altro dispositivo",
+	"preview.badgeTurnedOff": "Disattivato",
 	"preview.badgeSkip": "Salta",
 	"preview.badgeSettings": "Impostazioni",
 	"preview.badgeNoSettings": "Nessuna impostazione",
@@ -403,6 +408,9 @@ export const it: LocaleMessages = {
 		"All’avvio di Obsidian, installa i plugin del tuo elenco che non sono ancora installati.",
 	"settings.autoEnableName": "Attiva automaticamente i plugin dopo l’installazione",
 	"settings.autoEnableDesc": "Attiva i plugin dopo averli installati.",
+	"settings.skipTurnedOffName": "Salta i plugin disattivati durante l’importazione",
+	"settings.skipTurnedOffDesc":
+		"L’importazione non installa né aggiorna i plugin contrassegnati con \"enabled\": false nell’elenco. Quelli già installati restano come sono.",
 	"settings.applyOnInstallName": "Applica le impostazioni all’installazione",
 	"settings.applyOnInstallDesc":
 		"Dopo aver installato un plugin, applica le sue impostazioni dal tuo file di impostazioni.",

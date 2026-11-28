@@ -7,6 +7,7 @@ import {
 } from "../types";
 import {
 	isForThisDevice,
+	isTurnedOff,
 	normalizeVersion,
 	parsePluginList,
 } from "../utils/parsePluginList";
@@ -27,6 +28,7 @@ export type InstallPreviewAction =
 	| "skip"
 	| "repin"
 	| "ok-pinned"
+	| "turned-off"
 	| "other-device";
 
 export type SettingsPreviewAction =
@@ -58,6 +60,8 @@ export interface SetupPreviewReport {
 		okPinned: number;
 		wouldApplySettings: number;
 		otherDevice: number;
+		// Skipped by "Skip turned-off plugins on import".
+		turnedOff: number;
 	};
 	listMissing: boolean;
 	settingsMissing: boolean;
@@ -113,9 +117,13 @@ export class SetupPreview {
 
 	async buildReport(
 		loadSettingsOnInstall: boolean,
-		includeVaultSetup = false
+		includeVaultSetup = false,
+		skipTurnedOff = false
 	): Promise<SetupPreviewReport | null> {
-		const report = await this.buildPluginReport(loadSettingsOnInstall);
+		const report = await this.buildPluginReport(
+			loadSettingsOnInstall,
+			skipTurnedOff
+		);
 		if (report && includeVaultSetup) {
 			const vaultSetup = await this.describeVaultSetup();
 			if (vaultSetup) {
@@ -147,7 +155,8 @@ export class SetupPreview {
 	}
 
 	private async buildPluginReport(
-		loadSettingsOnInstall: boolean
+		loadSettingsOnInstall: boolean,
+		skipTurnedOff: boolean
 	): Promise<SetupPreviewReport | null> {
 		const listPath = this.fileManager.configPath(PLUGINS_LIST_FILE);
 		const settingsPath = this.fileManager.configPath(PLUGINS_SETTINGS_FILE);
@@ -166,6 +175,7 @@ export class SetupPreview {
 					okPinned: 0,
 					wouldApplySettings: 0,
 					otherDevice: 0,
+					turnedOff: 0,
 				},
 				listMissing: true,
 				settingsMissing,
@@ -218,6 +228,7 @@ export class SetupPreview {
 			okPinned: 0,
 			wouldApplySettings: 0,
 			otherDevice: 0,
+			turnedOff: 0,
 		};
 
 		for (const entry of entries) {
@@ -226,6 +237,7 @@ export class SetupPreview {
 				settingsMap,
 				settingsMissing,
 				loadSettingsOnInstall,
+				skipTurnedOff,
 				summary
 			);
 			rows.push(row);
@@ -244,6 +256,7 @@ export class SetupPreview {
 		settingsMap: Record<string, unknown>,
 		settingsMissing: boolean,
 		loadSettingsOnInstall: boolean,
+		skipTurnedOff: boolean,
 		summary: SetupPreviewReport["summary"]
 	): Promise<PluginPreviewRow> {
 		const id = entry.id;
@@ -271,7 +284,17 @@ export class SetupPreview {
 		let installAction: InstallPreviewAction;
 		let installNote: string;
 
-		if (!installed) {
+		// Import would not install, update or re-pin it.
+		const skipped = skipTurnedOff && isTurnedOff(entry);
+
+		if (skipped) {
+			installAction = "turned-off";
+			installNote = t(
+				installed ? "preview.turnedOffKept" : "preview.turnedOffSkip"
+			);
+			summary.turnedOff++;
+		}
+		else if (!installed) {
 			installAction = "install";
 			installNote = pinnedVersion
 				? t("preview.installPinned", { version: pinnedVersion })
@@ -315,6 +338,10 @@ export class SetupPreview {
 			settingsAction = "no-settings-entry";
 			settingsNote = t("preview.noEntry");
 		} 
+		else if (!installed && skipped) {
+			settingsAction = "plugin-not-installed";
+			settingsNote = t("preview.notInstalled");
+		}
 		else if (!installed && !loadSettingsOnInstall) {
 			settingsAction = "plugin-not-installed";
 			settingsNote = t("preview.blocked");
@@ -365,7 +392,7 @@ export class SetupPreview {
 	formatReportText(report: SetupPreviewReport): string {
 		const lines: string[] = [];
 		lines.push(
-			`Summary: install ${report.summary.install}, skip ${report.summary.skip}, re-pin ${report.summary.repin}, ok pinned ${report.summary.okPinned}, settings touch ${report.summary.wouldApplySettings}, other devices ${report.summary.otherDevice}`
+			`Summary: install ${report.summary.install}, skip ${report.summary.skip}, re-pin ${report.summary.repin}, ok pinned ${report.summary.okPinned}, settings touch ${report.summary.wouldApplySettings}, other devices ${report.summary.otherDevice}, turned off ${report.summary.turnedOff}`
 		);
 
 		if (report.settingsMissing) {
@@ -405,6 +432,8 @@ function installBadgeLabel(action: InstallPreviewAction): string {
 			return t("preview.badgeOkPinned");
 		case "other-device":
 			return t("preview.badgeOtherDevice");
+		case "turned-off":
+			return t("preview.badgeTurnedOff");
 		case "skip":
 		default:
 			return t("preview.badgeSkip");
@@ -467,6 +496,15 @@ export class SetupPreviewModal extends Modal {
 				summary,
 				t("preview.statOtherDevices"),
 				this.report.summary.otherDevice,
+				"skip"
+			);
+		}
+
+		if (this.report.summary.turnedOff > 0) {
+			this.addStat(
+				summary,
+				t("preview.badgeTurnedOff"),
+				this.report.summary.turnedOff,
 				"skip"
 			);
 		}

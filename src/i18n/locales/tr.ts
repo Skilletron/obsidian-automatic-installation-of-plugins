@@ -57,6 +57,7 @@ export const tr: LocaleMessages = {
 		other: "{count} eklenti yalnızca diğer cihazlar için listelenmiş.",
 	},
 	"import.keptOff": "Listede belirtildiği gibi devre dışı bırakılan: {count}.",
+	"import.skippedTurnedOff": "Listede devre dışı olduğu için atlanan eklentiler: {count}.",
 	"import.changed": {
 		one: "{count} eklenti kuruldu veya güncellendi",
 		other: "{count} eklenti kuruldu veya güncellendi",
@@ -302,6 +303,9 @@ export const tr: LocaleMessages = {
 	"preview.installPinned": "Kurulacak: @{version}",
 	"preview.installLatest": "Kurulacak (en son kararlı sürüm)",
 	"preview.leftOff": ", devre dışı bırakılacak",
+	"preview.turnedOffSkip": "Listede devre dışı; içe aktarma bunu atlar",
+	"preview.turnedOffKept": "Listede devre dışı; içe aktarma buna dokunmaz",
+	"preview.notInstalled": "Ayarlar, eklenti kurulana kadar bekler",
 	"preview.alreadyPinned": "Zaten sabitlenmiş sürümde: {version}",
 	"preview.wouldChange": "Değişecek: {from} → {to}",
 	"preview.unknownVersion": "bilinmiyor",
@@ -332,6 +336,7 @@ export const tr: LocaleMessages = {
 	"preview.badgeRepin": "Sürüm değişecek",
 	"preview.badgeOkPinned": "Sabit, güncel",
 	"preview.badgeOtherDevice": "Diğer cihaz",
+	"preview.badgeTurnedOff": "Devre dışı",
 	"preview.badgeSkip": "Atla",
 	"preview.badgeSettings": "Ayarlar",
 	"preview.badgeNoSettings": "Ayar yok",
@@ -382,6 +387,9 @@ export const tr: LocaleMessages = {
 		"Obsidian başladığında, listenizde olup henüz kurulmamış eklentileri kurar.",
 	"settings.autoEnableName": "Kurulumdan sonra eklentileri otomatik etkinleştir",
 	"settings.autoEnableDesc": "Eklentileri kurulduktan sonra etkinleştirir.",
+	"settings.skipTurnedOffName": "İçe aktarırken devre dışı eklentileri atla",
+	"settings.skipTurnedOffDesc":
+		"İçe aktarma, listede \"enabled\": false olarak işaretlenen eklentileri kurmaz ve güncellemez. Zaten kurulu olanlar olduğu gibi kalır.",
 	"settings.applyOnInstallName": "Kurulumda ayarları uygula",
 	"settings.applyOnInstallDesc":
 		"Bir eklenti kurulduktan sonra ayarlarını ayar dosyanızdan uygular.",

@@ -48,6 +48,7 @@ export const ja: LocaleMessages = {
 		other: "{count}個のプラグインは他のデバイス専用として登録されています。",
 	},
 	"import.keptOff": "リストの指定どおり、{count}個を無効のままにしました。",
+	"import.skippedTurnedOff": "リストで無効になっているためスキップしたプラグイン: {count}個。",
 	"import.changed": {
 		other: "{count}個のプラグインをインストールまたは更新しました",
 	},
@@ -264,6 +265,9 @@ export const ja: LocaleMessages = {
 	"preview.installPinned": "@{version}をインストール予定",
 	"preview.installLatest": "インストール予定（最新の安定版）",
 	"preview.leftOff": "、無効のまま",
+	"preview.turnedOffSkip": "リストで無効。インポートではスキップされます",
+	"preview.turnedOffKept": "リストで無効。インポートでは変更されません",
+	"preview.notInstalled": "プラグインがインストールされるまで設定は適用されません",
 	"preview.alreadyPinned": "すでに固定バージョン{version}です",
 	"preview.wouldChange": "{from} → {to}に変更予定",
 	"preview.unknownVersion": "不明",
@@ -288,6 +292,7 @@ export const ja: LocaleMessages = {
 	"preview.badgeRepin": "再固定",
 	"preview.badgeOkPinned": "固定済み",
 	"preview.badgeOtherDevice": "他のデバイス",
+	"preview.badgeTurnedOff": "無効",
 	"preview.badgeSkip": "スキップ",
 	"preview.badgeSettings": "設定",
 	"preview.badgeNoSettings": "設定なし",
@@ -338,6 +343,9 @@ export const ja: LocaleMessages = {
 		"Obsidianの起動時に、リスト内でまだインストールされていないプラグインをインストールします。",
 	"settings.autoEnableName": "インストール後にプラグインを自動で有効化",
 	"settings.autoEnableDesc": "インストール後にプラグインを有効化します。",
+	"settings.skipTurnedOffName": "インポート時に無効なプラグインをスキップ",
+	"settings.skipTurnedOffDesc":
+		"リストで \"enabled\": false になっているプラグインは、インポートでインストールも更新もされません。すでにインストール済みのものはそのままです。",
 	"settings.applyOnInstallName": "インストール時に設定を適用",
 	"settings.applyOnInstallDesc":
 		"プラグインのインストール後、設定ファイルからその設定を適用します。",

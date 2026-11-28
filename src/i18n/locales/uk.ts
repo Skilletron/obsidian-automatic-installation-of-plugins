@@ -58,6 +58,7 @@ export const uk: LocaleMessages = {
 		other: "{count} плагіна вказано лише для інших пристроїв.",
 	},
 	"import.keptOff": "Залишено вимкненими, як указано у списку: {count}.",
+	"import.skippedTurnedOff": "Пропущено плагінів, вимкнених у списку: {count}.",
 	"import.changed": {
 		one: "Встановлено або оновлено {count} плагін",
 		few: "Встановлено або оновлено {count} плагіни",
@@ -333,6 +334,9 @@ export const uk: LocaleMessages = {
 	"preview.installPinned": "Буде встановлено @{version}",
 	"preview.installLatest": "Буде встановлено (остання стабільна)",
 	"preview.leftOff": ", залишиться вимкненим",
+	"preview.turnedOffSkip": "Вимкнений у списку; імпорт його пропустить",
+	"preview.turnedOffKept": "Вимкнений у списку; імпорт його не чіпатиме",
+	"preview.notInstalled": "Налаштування чекатимуть, доки плагін не встановлено",
 	"preview.alreadyPinned": "Уже встановлено закріплену версію {version}",
 	"preview.wouldChange": "Буде змінено {from} → {to}",
 	"preview.unknownVersion": "невідома",
@@ -367,6 +371,7 @@ export const uk: LocaleMessages = {
 	"preview.badgeRepin": "Зміна версії",
 	"preview.badgeOkPinned": "Закріплено",
 	"preview.badgeOtherDevice": "Інший пристрій",
+	"preview.badgeTurnedOff": "Вимкнений",
 	"preview.badgeSkip": "Пропуск",
 	"preview.badgeSettings": "Налаштування",
 	"preview.badgeNoSettings": "Без налаштувань",
@@ -417,6 +422,9 @@ export const uk: LocaleMessages = {
 		"Під час запуску Obsidian встановлювати плагіни зі списку, які ще не встановлено.",
 	"settings.autoEnableName": "Автоматично вмикати плагіни після встановлення",
 	"settings.autoEnableDesc": "Вмикати плагіни після їх встановлення.",
+	"settings.skipTurnedOffName": "Пропускати вимкнені плагіни під час імпорту",
+	"settings.skipTurnedOffDesc":
+		"Імпорт не встановлює й не оновлює плагіни з \"enabled\": false у списку. Уже встановлені залишаються як є.",
 	"settings.applyOnInstallName": "Застосовувати налаштування під час встановлення",
 	"settings.applyOnInstallDesc":
 		"Після встановлення плагіна застосовувати його налаштування з вашого файлу налаштувань.",

@@ -48,6 +48,7 @@ export const zhTW: LocaleMessages = {
 		other: "{count} 個外掛僅適用於其他裝置。",
 	},
 	"import.keptOff": "已依清單設定將 {count} 個外掛維持停用。",
+	"import.skippedTurnedOff": "已略過清單中設為停用的外掛：{count} 個。",
 	"import.changed": {
 		other: "已安裝或更新 {count} 個外掛",
 	},
@@ -264,6 +265,9 @@ export const zhTW: LocaleMessages = {
 	"preview.installPinned": "將安裝 @{version}",
 	"preview.installLatest": "將安裝（最新穩定版）",
 	"preview.leftOff": "，維持停用",
+	"preview.turnedOffSkip": "在清單中已停用；匯入時將略過",
+	"preview.turnedOffKept": "在清單中已停用；匯入時維持不變",
+	"preview.notInstalled": "外掛安裝後才會套用設定",
 	"preview.alreadyPinned": "已是固定版本 {version}",
 	"preview.wouldChange": "將變更 {from} → {to}",
 	"preview.unknownVersion": "未知",
@@ -288,6 +292,7 @@ export const zhTW: LocaleMessages = {
 	"preview.badgeRepin": "重新固定",
 	"preview.badgeOkPinned": "已固定",
 	"preview.badgeOtherDevice": "其他裝置",
+	"preview.badgeTurnedOff": "已停用",
 	"preview.badgeSkip": "略過",
 	"preview.badgeSettings": "設定",
 	"preview.badgeNoSettings": "無設定",
@@ -338,6 +343,9 @@ export const zhTW: LocaleMessages = {
 		"Obsidian 啟動時，安裝清單中尚未安裝的外掛。",
 	"settings.autoEnableName": "安裝後自動啟用外掛",
 	"settings.autoEnableDesc": "在外掛安裝後將其啟用。",
+	"settings.skipTurnedOffName": "匯入時略過已停用的外掛",
+	"settings.skipTurnedOffDesc":
+		"匯入時不會安裝或更新清單中標記為 \"enabled\": false 的外掛。已安裝的外掛維持不變。",
 	"settings.applyOnInstallName": "安裝時套用設定",
 	"settings.applyOnInstallDesc":
 		"安裝外掛後，從設定檔套用其設定。",

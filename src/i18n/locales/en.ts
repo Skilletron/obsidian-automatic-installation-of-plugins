@@ -52,6 +52,7 @@ export const en = {
 		other: "{count} plugins are listed for other devices only.",
 	},
 	"import.keptOff": "Left {count} turned off as set in the list.",
+	"import.skippedTurnedOff": "Skipped plugins that are turned off in the list: {count}.",
 	"import.changed": {
 		one: "Installed or updated {count} plugin",
 		other: "Installed or updated {count} plugins",
@@ -284,6 +285,9 @@ export const en = {
 	"preview.installPinned": "Would install @{version}",
 	"preview.installLatest": "Would install (latest stable)",
 	"preview.leftOff": ", left turned off",
+	"preview.turnedOffSkip": "Turned off in the list; Import skips it",
+	"preview.turnedOffKept": "Turned off in the list; Import leaves it as it is",
+	"preview.notInstalled": "Settings wait until the plugin is installed",
 	"preview.alreadyPinned": "Already at pinned {version}",
 	"preview.wouldChange": "Would change {from} → {to}",
 	"preview.unknownVersion": "unknown",
@@ -309,6 +313,7 @@ export const en = {
 	"preview.badgeRepin": "Re-pin",
 	"preview.badgeOkPinned": "Pinned OK",
 	"preview.badgeOtherDevice": "Other device",
+	"preview.badgeTurnedOff": "Turned off",
 	"preview.badgeSkip": "Skip",
 	"preview.badgeSettings": "Settings",
 	"preview.badgeNoSettings": "No settings",
@@ -359,6 +364,9 @@ export const en = {
 		"When Obsidian starts, install any plugins from your list that are not installed yet.",
 	"settings.autoEnableName": "Auto-enable plugins after installation",
 	"settings.autoEnableDesc": "Turn plugins on after they are installed.",
+	"settings.skipTurnedOffName": "Skip turned-off plugins on import",
+	"settings.skipTurnedOffDesc":
+		"Import does not install or update plugins marked \"enabled\": false in the list. The ones you already have stay as they are.",
 	"settings.applyOnInstallName": "Apply settings on installation",
 	"settings.applyOnInstallDesc":
 		"After installing a plugin, apply its settings from your settings file.",

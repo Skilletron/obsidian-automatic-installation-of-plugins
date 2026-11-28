@@ -56,6 +56,7 @@ export const ru: LocaleMessages = {
 		other: "{count} плагина в списке предназначены только для других устройств.",
 	},
 	"import.keptOff": "Оставлено выключенными, как указано в списке: {count}.",
+	"import.skippedTurnedOff": "Пропущено плагинов, выключенных в списке: {count}.",
 	"import.changed": {
 		one: "Установлен или обновлён {count} плагин",
 		few: "Установлено или обновлено {count} плагина",
@@ -334,6 +335,9 @@ export const ru: LocaleMessages = {
 	"preview.installPinned": "Будет установлен @{version}",
 	"preview.installLatest": "Будет установлен (последний стабильный)",
 	"preview.leftOff": ", останется выключенным",
+	"preview.turnedOffSkip": "Выключен в списке; импорт его пропустит",
+	"preview.turnedOffKept": "Выключен в списке; импорт его не тронет",
+	"preview.notInstalled": "Настройки подождут, пока плагин не установлен",
 	"preview.alreadyPinned": "Уже закреплённая версия {version}",
 	"preview.wouldChange": "Версия изменится {from} → {to}",
 	"preview.unknownVersion": "неизвестно",
@@ -368,6 +372,7 @@ export const ru: LocaleMessages = {
 	"preview.badgeRepin": "Смена версии",
 	"preview.badgeOkPinned": "Версия совпадает",
 	"preview.badgeOtherDevice": "Другое устройство",
+	"preview.badgeTurnedOff": "Выключен",
 	"preview.badgeSkip": "Пропуск",
 	"preview.badgeSettings": "Настройки",
 	"preview.badgeNoSettings": "Без настроек",
@@ -418,6 +423,9 @@ export const ru: LocaleMessages = {
 		"При запуске Obsidian устанавливать плагины из списка, которые ещё не установлены.",
 	"settings.autoEnableName": "Автовключение плагинов после установки",
 	"settings.autoEnableDesc": "Включать плагины после установки.",
+	"settings.skipTurnedOffName": "Пропускать выключенные плагины при импорте",
+	"settings.skipTurnedOffDesc":
+		"Импорт не устанавливает и не обновляет плагины с \"enabled\": false в списке. Уже установленные остаются как есть.",
 	"settings.applyOnInstallName": "Применять настройки при установке",
 	"settings.applyOnInstallDesc":
 		"После установки плагина применять его настройки из файла настроек.",

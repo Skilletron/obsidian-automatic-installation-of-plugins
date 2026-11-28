@@ -4,6 +4,8 @@ export interface InstallCommunityPluginsSettings {
 	autoInstallPlugins: boolean;
 	autoEnablePlugins: boolean;
 	mergePluginSettings: boolean;
+	// Import leaves alone plugins marked "enabled": false in the list.
+	skipTurnedOffOnImport: boolean;
 	// Lets auto-install and settings sync on startup run on phones and tablets.
 	allowAutoActionsOnMobile: boolean;
 	// Replace tokens, passwords and similar values on export.
@@ -49,6 +51,7 @@ export const DEFAULT_SETTINGS: InstallCommunityPluginsSettings = {
 	autoInstallPlugins: false,
 	autoEnablePlugins: true,
 	mergePluginSettings: true,
+	skipTurnedOffOnImport: false,
 	allowAutoActionsOnMobile: false,
 	redactSecretsOnExport: true,
 	extraSecretKeys: "",

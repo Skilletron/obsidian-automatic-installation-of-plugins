@@ -53,6 +53,7 @@ import {
 } from "./src/types";
 import {
 	isForThisDevice,
+	isTurnedOff,
 	parsePluginList,
 } from "./src/utils/parsePluginList";
 import { logger, LogLevel } from "./src/utils/Logger";
@@ -709,6 +710,7 @@ export default class InstallCommunityPlugins extends Plugin {
 			const report = await this.setupPreview.buildReport(
 				this.settings.loadSettingsOnInstall,
 				this.settings.syncVaultSetup,
+				this.settings.skipTurnedOffOnImport,
 			);
 			if (!report) {
 				return;
@@ -895,7 +897,14 @@ export default class InstallCommunityPlugins extends Plugin {
 				return;
 			}
 
-			const totalPlugins = forThisDevice.length;
+			// With "Skip turned-off plugins on import", plugins marked
+			// "enabled": false are not installed, updated or re-pinned.
+			const toInstall = this.settings.skipTurnedOffOnImport
+				? forThisDevice.filter((entry) => !isTurnedOff(entry))
+				: forThisDevice;
+			const turnedOffCount = forThisDevice.length - toInstall.length;
+
+			const totalPlugins = toInstall.length;
 			let installedCount = 0;
 			let skippedCount = 0;
 			const failed: string[] = [];
@@ -904,8 +913,8 @@ export default class InstallCommunityPlugins extends Plugin {
 			// Installed in this run but marked "enabled": false in the list.
 			const keptOff: string[] = [];
 
-			for (let i = 0; i < forThisDevice.length; i++) {
-				const entry = forThisDevice[i];
+			for (let i = 0; i < toInstall.length; i++) {
+				const entry = toInstall[i];
 				const label = entry.version
 					? `${entry.id}@${entry.version}`
 					: entry.id;
@@ -961,6 +970,9 @@ export default class InstallCommunityPlugins extends Plugin {
 			if (keptOff.length > 0) {
 				notes.push(t("import.keptOff", { count: keptOff.length }));
 			}
+			if (turnedOffCount > 0) {
+				notes.push(t("import.skippedTurnedOff", { count: turnedOffCount }));
+			}
 			notes.push(...failed);
 			notes.push(...(await this.applyVaultSetupFile(progress, options.forceVaultSetup)));
 
@@ -976,11 +988,13 @@ export default class InstallCommunityPlugins extends Plugin {
 			);
 			progress.finish(
 				[
-					t("import.summary", {
-						summary,
-						ok: installedCount,
-						total: totalPlugins,
-					}),
+					totalPlugins > 0
+						? t("import.summary", {
+								summary,
+								ok: installedCount,
+								total: totalPlugins,
+							})
+						: t("import.noPlugins"),
 					...notes,
 				].join(" "),
 				failed.length > 0 ? 12000 : 6000,
@@ -1108,6 +1122,11 @@ class InstallCommunityPluginsSettingTab extends PluginSettingTab {
 				key: "autoEnablePlugins",
 				name: "settings.autoEnableName",
 				desc: "settings.autoEnableDesc",
+			},
+			{
+				key: "skipTurnedOffOnImport",
+				name: "settings.skipTurnedOffName",
+				desc: "settings.skipTurnedOffDesc",
 			},
 			{
 				key: "loadSettingsOnInstall",

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Skip turned-off plugins on import** setting (off by default): Import does not install, update or re-pin plugins marked `enabled: false` in the list, so only the plugins that are on get installed. Preview marks them as turned off ([#25](https://github.com/Skilletron/obsidian-automatic-installation-of-plugins/issues/25))
+
 ## [1.2.3] - 2026-11-09
 
 ### Upgrading
