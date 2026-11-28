@@ -32,16 +32,27 @@ async function callPlugin(method: string, ...args: string[]): Promise<void> {
 	);
 }
 
+// Clicks in the newest picker: on mobile the one from the previous test can
+// still be on its way out.
 async function clickInPicker(text: string): Promise<void> {
 	await browser.executeObsidian((_, text) => {
+		const pickers = document.querySelectorAll<HTMLElement>(
+			".community-install-manager-pack-export-modal",
+		);
 		[
-			...document.querySelectorAll<HTMLButtonElement>(
-				".community-install-manager-pack-export-modal button",
-			),
+			...(pickers[pickers.length - 1]?.querySelectorAll<HTMLButtonElement>(
+				"button",
+			) ?? []),
 		]
 			.find((b) => b.textContent?.startsWith(text))
 			?.click();
 	}, text);
+}
+
+async function waitForPickerToClose(): Promise<void> {
+	await browser
+		.$(".community-install-manager-pack-export-modal")
+		.waitForExist({ reverse: true });
 }
 
 async function readPack(): Promise<{
@@ -94,6 +105,7 @@ describe("Setup packs", () => {
 		).toBe(false);
 
 		await clickInPicker("Save pack");
+		await waitForPickerToClose();
 		await browser.waitUntil(
 			() =>
 				browser.executeObsidian(({ app }) =>
@@ -138,6 +150,7 @@ describe("Setup packs", () => {
 			app.vault.adapter.read("setup-pack.json"),
 		);
 		await clickInPicker("Save pack");
+		await waitForPickerToClose();
 		await browser.waitUntil(
 			async () =>
 				(await browser.executeObsidian(({ app }) =>
