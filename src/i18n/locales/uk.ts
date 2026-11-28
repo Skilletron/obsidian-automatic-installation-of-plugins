@@ -138,6 +138,7 @@ export const uk: LocaleMessages = {
 		many: " Пропущено {count} секретних значень (токени, паролі).",
 		other: " Пропущено {count} секретного значення (токени, паролі).",
 	},
+	"export.turnedOffLeftOut": " Пропущено вимкнених плагінів: {count}.",
 	"export.snippets": {
 		one: "{count} фрагмент CSS",
 		few: "{count} фрагменти CSS",
@@ -425,6 +426,9 @@ export const uk: LocaleMessages = {
 	"settings.skipTurnedOffName": "Пропускати вимкнені плагіни під час імпорту",
 	"settings.skipTurnedOffDesc":
 		"Імпорт не встановлює й не оновлює плагіни з \"enabled\": false у списку. Уже встановлені залишаються як є.",
+	"settings.exportOnlyEnabledName": "Експортувати лише ввімкнені плагіни",
+	"settings.exportOnlyEnabledDesc":
+		"Експорт не записує вимкнені плагіни до списку та файлів налаштувань, тож на інші пристрої вони не потраплять.",
 	"settings.applyOnInstallName": "Застосовувати налаштування під час встановлення",
 	"settings.applyOnInstallDesc":
 		"Після встановлення плагіна застосовувати його налаштування з вашого файлу налаштувань.",

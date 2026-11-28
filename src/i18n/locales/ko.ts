@@ -110,6 +110,7 @@ export const ko: LocaleMessages = {
 	"export.redacted": {
 		other: " 비밀 값 {count}개(토큰, 비밀번호)를 제외했습니다.",
 	},
+	"export.turnedOffLeftOut": " 꺼진 플러그인 제외: {count}개.",
 	"export.snippets": { other: "CSS 스니펫 {count}개" },
 	"export.hotkeys": {
 		other: "사용자 지정 단축키 {count}개",
@@ -346,6 +347,9 @@ export const ko: LocaleMessages = {
 	"settings.skipTurnedOffName": "가져올 때 꺼진 플러그인 건너뛰기",
 	"settings.skipTurnedOffDesc":
 		"목록에서 \"enabled\": false로 표시된 플러그인은 가져오기에서 설치하거나 업데이트하지 않습니다. 이미 설치된 플러그인은 그대로 둡니다.",
+	"settings.exportOnlyEnabledName": "켜진 플러그인만 내보내기",
+	"settings.exportOnlyEnabledDesc":
+		"내보낼 때 꺼진 플러그인을 목록과 설정 파일에서 제외하므로 다른 기기에는 전달되지 않습니다.",
 	"settings.applyOnInstallName": "설치 시 설정 적용",
 	"settings.applyOnInstallDesc":
 		"플러그인을 설치한 후 설정 파일에서 해당 플러그인의 설정을 적용합니다.",

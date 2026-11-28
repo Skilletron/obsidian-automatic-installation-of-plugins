@@ -120,6 +120,7 @@ export const en = {
 		one: " Left out {count} secret value (tokens, passwords).",
 		other: " Left out {count} secret values (tokens, passwords).",
 	},
+	"export.turnedOffLeftOut": " Left out turned-off plugins: {count}.",
 	"export.snippets": { one: "{count} CSS snippet", other: "{count} CSS snippets" },
 	"export.hotkeys": {
 		one: "{count} custom hotkey",
@@ -367,6 +368,9 @@ export const en = {
 	"settings.skipTurnedOffName": "Skip turned-off plugins on import",
 	"settings.skipTurnedOffDesc":
 		"Import does not install or update plugins marked \"enabled\": false in the list. The ones you already have stay as they are.",
+	"settings.exportOnlyEnabledName": "Export only enabled plugins",
+	"settings.exportOnlyEnabledDesc":
+		"Export leaves turned-off plugins out of the list and settings files, so other devices do not get them.",
 	"settings.applyOnInstallName": "Apply settings on installation",
 	"settings.applyOnInstallDesc":
 		"After installing a plugin, apply its settings from your settings file.",

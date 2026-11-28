@@ -133,6 +133,7 @@ export const it: LocaleMessages = {
 		many: " Esclusi {count} valori segreti (token, password).",
 		other: " Esclusi {count} valori segreti (token, password).",
 	},
+	"export.turnedOffLeftOut": " Plugin disattivati esclusi: {count}.",
 	"export.snippets": {
 		one: "{count} snippet CSS",
 		many: "{count} snippet CSS",
@@ -411,6 +412,9 @@ export const it: LocaleMessages = {
 	"settings.skipTurnedOffName": "Salta i plugin disattivati durante l’importazione",
 	"settings.skipTurnedOffDesc":
 		"L’importazione non installa né aggiorna i plugin contrassegnati con \"enabled\": false nell’elenco. Quelli già installati restano come sono.",
+	"settings.exportOnlyEnabledName": "Esporta solo i plugin attivi",
+	"settings.exportOnlyEnabledDesc":
+		"L’esportazione lascia i plugin disattivati fuori dall’elenco e dai file delle impostazioni, così gli altri dispositivi non li ricevono.",
 	"settings.applyOnInstallName": "Applica le impostazioni all’installazione",
 	"settings.applyOnInstallDesc":
 		"Dopo aver installato un plugin, applica le sue impostazioni dal tuo file di impostazioni.",

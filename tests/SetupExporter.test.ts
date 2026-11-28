@@ -265,6 +265,79 @@ describe("SetupExporter", () => {
 			expect(vault.readJson(LIST_PATH)).toEqual([{ id: "calendar" }]);
 		});
 
+		const onlyEnabled = (
+			vault: ReturnType<typeof createTestVault>,
+			mobile = false,
+		) =>
+			new SetupExporter(
+				vault.fileManager,
+				() => mobile,
+				undefined,
+				undefined,
+				undefined,
+				undefined,
+				() => true,
+			);
+
+		it("leaves turned-off plugins out when exporting only enabled ones", async () => {
+			const vault = createTestVault({
+				...installedPlugin("calendar", { id: "calendar" }, { weekStart: 1 }),
+				...installedPlugin("git", { id: "git" }, { token: "abc" }),
+				...installedPlugin("tasks", { id: "tasks" }, { done: "x" }),
+				[ENABLED_PATH]: JSON.stringify(["git", "tasks", PLUGIN_ID]),
+			});
+			const result = await onlyEnabled(vault).exportSetup();
+
+			expect(vault.readJson(LIST_PATH)).toEqual([{ id: "git" }, { id: "tasks" }]);
+			expect(vault.readJson(SETTINGS_PATH)).toEqual({
+				git: { token: "abc" },
+				tasks: { done: "x" },
+			});
+			expect(result.pluginCount).toBe(2);
+			expect(result.message).toContain("Left out turned-off plugins: 1.");
+		});
+
+		it("says nothing about turned-off plugins when all are on", async () => {
+			const vault = createTestVault({
+				...installedPlugin("calendar", { id: "calendar" }),
+				[ENABLED_PATH]: JSON.stringify(["calendar"]),
+			});
+			const result = await onlyEnabled(vault).exportSetup();
+			expect(vault.readJson(LIST_PATH)).toEqual([{ id: "calendar" }]);
+			expect(result.message).not.toContain("turned-off");
+		});
+
+		it("exports everything when the enabled list is missing", async () => {
+			const vault = createTestVault(
+				installedPlugin("calendar", { id: "calendar" }),
+			);
+			await onlyEnabled(vault).exportSetup();
+			expect(vault.readJson(LIST_PATH)).toEqual([{ id: "calendar" }]);
+		});
+
+		it("on mobile drops old entries of turned-off plugins but keeps missing ones", async () => {
+			const vault = createTestVault({
+				...installedPlugin("calendar", { id: "calendar" }),
+				...installedPlugin("tasks", { id: "tasks" }),
+				[ENABLED_PATH]: JSON.stringify(["tasks"]),
+				[LIST_PATH]: JSON.stringify([
+					{ id: "calendar" },
+					{ id: "git", devices: ["desktop"] },
+				]),
+				[SETTINGS_PATH]: JSON.stringify({
+					calendar: { weekStart: 1 },
+					git: { interval: 5 },
+				}),
+			});
+			await onlyEnabled(vault, true).exportSetup();
+
+			expect(vault.readJson(LIST_PATH)).toEqual([
+				{ id: "tasks" },
+				{ id: "git", devices: ["desktop"] },
+			]);
+			expect(vault.readJson(SETTINGS_PATH)).toEqual({ git: { interval: 5 } });
+		});
+
 		it("keeps devices and custom fields written by hand", async () => {
 			const vault = createTestVault({
 				...installedPlugin("calendar", { id: "calendar", version: "2.0.0" }),

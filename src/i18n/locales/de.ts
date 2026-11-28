@@ -126,6 +126,7 @@ export const de: LocaleMessages = {
 		one: " {count} geheimen Wert ausgelassen (Tokens, Passwörter).",
 		other: " {count} geheime Werte ausgelassen (Tokens, Passwörter).",
 	},
+	"export.turnedOffLeftOut": " Deaktivierte Plugins ausgelassen: {count}.",
 	"export.snippets": { one: "{count} CSS-Snippet", other: "{count} CSS-Snippets" },
 	"export.hotkeys": {
 		one: "{count} eigenes Tastenkürzel",
@@ -382,6 +383,9 @@ export const de: LocaleMessages = {
 	"settings.skipTurnedOffName": "Deaktivierte Plugins beim Import überspringen",
 	"settings.skipTurnedOffDesc":
 		"Der Import installiert und aktualisiert keine Plugins, die in der Liste mit \"enabled\": false markiert sind. Bereits installierte bleiben unverändert.",
+	"settings.exportOnlyEnabledName": "Nur aktivierte Plugins exportieren",
+	"settings.exportOnlyEnabledDesc":
+		"Der Export lässt deaktivierte Plugins aus der Liste und den Einstellungsdateien weg, sodass andere Geräte sie nicht erhalten.",
 	"settings.applyOnInstallName": "Einstellungen bei der Installation anwenden",
 	"settings.applyOnInstallDesc":
 		"Nach der Installation eines Plugins seine Einstellungen aus deiner Einstellungsdatei anwenden.",

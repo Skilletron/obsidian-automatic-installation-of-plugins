@@ -15,6 +15,16 @@ describe("a new option", () => {
 				.skipTurnedOffOnImport,
 		).toBe(true);
 	});
+
+	it("exporting only enabled plugins is off unless saved", () => {
+		expect(settingsFromSaved(null, false).exportOnlyEnabled).toBe(false);
+		expect(
+			settingsFromSaved({ autoInstallPlugins: true }, false).exportOnlyEnabled,
+		).toBe(false);
+		expect(
+			settingsFromSaved({ exportOnlyEnabled: true }, false).exportOnlyEnabled,
+		).toBe(true);
+	});
 });
 
 describe("saved settings", () => {

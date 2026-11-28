@@ -117,7 +117,7 @@ You can mix plain IDs and `{ "id", "version" }` objects. Export writes pinned ob
 ```
 
 - `devices`: `"desktop"`, `"mobile"` or both. Import skips the plugin on other kinds of device, and Preview shows it as "Other device". Without it, the plugin is for every device.
-- `enabled: false`: Import installs the plugin but leaves it turned off. Plugins that are already installed keep their on/off state either way. With **Skip turned-off plugins on import** on, Import does not install these plugins at all, and does not update or re-pin the ones you already have.
+- `enabled: false`: Import installs the plugin but leaves it turned off. Plugins that are already installed keep their on/off state either way. With **Skip turned-off plugins on import** on, Import does not install these plugins at all, and does not update or re-pin the ones you already have. With **Export only enabled plugins** on, Export does not write turned-off plugins to the files in the first place.
 
 Export fills these in for you: `enabled: false` for plugins that are turned off, and `devices: ["desktop"]` for desktop-only plugins. If you set `devices` or add your own fields (a `note`, for example), Export keeps them. Older versions of the plugin ignore these fields.
 
@@ -194,6 +194,7 @@ Every part is optional. Export writes them for you when **Sync Obsidian settings
 | Auto-install plugins on startup | Off | When Obsidian starts, install any missing plugins from the list |
 | Auto-enable plugins after installation | On | Turn plugins on after they are installed via Import |
 | Skip turned-off plugins on import | Off | Import leaves alone the plugins marked `enabled: false` in the list, so only the ones that are on get installed |
+| Export only enabled plugins | Off | Export leaves turned-off plugins out of the list and settings files, so other devices do not get them |
 | Apply settings on installation | On | After each install, apply that plugin’s settings from the settings file |
 | Merge settings instead of replace | On | Combine settings with what the plugin already has; when off, replace entirely |
 | Sync settings on every startup | Off | Re-apply the settings file every time Obsidian starts |

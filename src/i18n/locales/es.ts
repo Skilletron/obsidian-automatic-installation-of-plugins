@@ -139,6 +139,7 @@ export const es: LocaleMessages = {
 		many: " Se omitieron {count} valores secretos (tokens, contraseñas).",
 		other: " Se omitieron {count} valores secretos (tokens, contraseñas).",
 	},
+	"export.turnedOffLeftOut": " Complementos desactivados omitidos: {count}.",
 	"export.snippets": {
 		one: "{count} fragmento CSS",
 		many: "{count} fragmentos CSS",
@@ -421,6 +422,9 @@ export const es: LocaleMessages = {
 	"settings.skipTurnedOffName": "Omitir complementos desactivados al importar",
 	"settings.skipTurnedOffDesc":
 		"La importación no instala ni actualiza los complementos marcados con \"enabled\": false en la lista. Los que ya tienes se quedan como están.",
+	"settings.exportOnlyEnabledName": "Exportar solo los complementos activados",
+	"settings.exportOnlyEnabledDesc":
+		"La exportación deja los complementos desactivados fuera de la lista y de los archivos de ajustes, así que los demás dispositivos no los reciben.",
 	"settings.applyOnInstallName": "Aplicar ajustes al instalar",
 	"settings.applyOnInstallDesc":
 		"Tras instalar un complemento, aplica sus ajustes desde tu archivo de ajustes.",

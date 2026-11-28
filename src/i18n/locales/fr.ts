@@ -134,6 +134,7 @@ export const fr: LocaleMessages = {
 		many: " {count} valeurs secrètes omises (jetons, mots de passe).",
 		other: " {count} valeurs secrètes omises (jetons, mots de passe).",
 	},
+	"export.turnedOffLeftOut": " Plugins désactivés laissés de côté : {count}.",
 	"export.snippets": {
 		one: "{count} extrait CSS",
 		many: "{count} extraits CSS",
@@ -410,6 +411,9 @@ export const fr: LocaleMessages = {
 	"settings.skipTurnedOffName": "Ignorer les plugins désactivés lors de l’import",
 	"settings.skipTurnedOffDesc":
 		"L’import n’installe pas et ne met pas à jour les plugins marqués \"enabled\": false dans la liste. Ceux déjà installés restent tels quels.",
+	"settings.exportOnlyEnabledName": "Exporter uniquement les plugins activés",
+	"settings.exportOnlyEnabledDesc":
+		"L’export laisse les plugins désactivés hors de la liste et des fichiers de paramètres ; les autres appareils ne les reçoivent donc pas.",
 	"settings.applyOnInstallName": "Appliquer les paramètres à l’installation",
 	"settings.applyOnInstallDesc":
 		"Après l’installation d’un plugin, appliquer ses paramètres depuis votre fichier de paramètres.",

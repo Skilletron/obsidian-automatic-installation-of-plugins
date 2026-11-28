@@ -110,6 +110,7 @@ export const ja: LocaleMessages = {
 	"export.redacted": {
 		other: "秘密の値{count}件（トークン、パスワード）を除外しました。",
 	},
+	"export.turnedOffLeftOut": " 無効なプラグインを除外しました: {count}。",
 	"export.snippets": { other: "{count}個のCSSスニペット" },
 	"export.hotkeys": {
 		other: "{count}個のカスタムホットキー",
@@ -346,6 +347,9 @@ export const ja: LocaleMessages = {
 	"settings.skipTurnedOffName": "インポート時に無効なプラグインをスキップ",
 	"settings.skipTurnedOffDesc":
 		"リストで \"enabled\": false になっているプラグインは、インポートでインストールも更新もされません。すでにインストール済みのものはそのままです。",
+	"settings.exportOnlyEnabledName": "有効なプラグインだけをエクスポート",
+	"settings.exportOnlyEnabledDesc":
+		"エクスポート時に、無効なプラグインをリストと設定ファイルから除外します。ほかのデバイスには渡りません。",
 	"settings.applyOnInstallName": "インストール時に設定を適用",
 	"settings.applyOnInstallDesc":
 		"プラグインのインストール後、設定ファイルからその設定を適用します。",

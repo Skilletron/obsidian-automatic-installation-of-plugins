@@ -129,6 +129,7 @@ export const tr: LocaleMessages = {
 		one: " {count} gizli değer (token, parola) dışarıda bırakıldı.",
 		other: " {count} gizli değer (token, parola) dışarıda bırakıldı.",
 	},
+	"export.turnedOffLeftOut": " Dışarıda bırakılan devre dışı eklentiler: {count}.",
 	"export.snippets": {
 		one: "{count} CSS parçacığı",
 		other: "{count} CSS parçacığı",
@@ -390,6 +391,9 @@ export const tr: LocaleMessages = {
 	"settings.skipTurnedOffName": "İçe aktarırken devre dışı eklentileri atla",
 	"settings.skipTurnedOffDesc":
 		"İçe aktarma, listede \"enabled\": false olarak işaretlenen eklentileri kurmaz ve güncellemez. Zaten kurulu olanlar olduğu gibi kalır.",
+	"settings.exportOnlyEnabledName": "Yalnızca etkin eklentileri dışa aktar",
+	"settings.exportOnlyEnabledDesc":
+		"Dışa aktarma, devre dışı eklentileri listeye ve ayar dosyalarına yazmaz; böylece diğer cihazlar onları almaz.",
 	"settings.applyOnInstallName": "Kurulumda ayarları uygula",
 	"settings.applyOnInstallDesc":
 		"Bir eklenti kurulduktan sonra ayarlarını ayar dosyanızdan uygular.",

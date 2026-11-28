@@ -139,6 +139,7 @@ export const ru: LocaleMessages = {
 		many: " Убрано {count} секретных значений (токены, пароли).",
 		other: " Убрано {count} секретного значения (токены, пароли).",
 	},
+	"export.turnedOffLeftOut": " Пропущено выключенных плагинов: {count}.",
 	"export.snippets": {
 		one: "{count} CSS-фрагмент",
 		few: "{count} CSS-фрагмента",
@@ -426,6 +427,9 @@ export const ru: LocaleMessages = {
 	"settings.skipTurnedOffName": "Пропускать выключенные плагины при импорте",
 	"settings.skipTurnedOffDesc":
 		"Импорт не устанавливает и не обновляет плагины с \"enabled\": false в списке. Уже установленные остаются как есть.",
+	"settings.exportOnlyEnabledName": "Экспортировать только включённые плагины",
+	"settings.exportOnlyEnabledDesc":
+		"Экспорт не записывает выключенные плагины в список и файлы настроек, поэтому на другие устройства они не попадут.",
 	"settings.applyOnInstallName": "Применять настройки при установке",
 	"settings.applyOnInstallDesc":
 		"После установки плагина применять его настройки из файла настроек.",

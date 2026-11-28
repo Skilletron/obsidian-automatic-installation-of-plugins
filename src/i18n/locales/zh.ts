@@ -110,6 +110,7 @@ export const zh: LocaleMessages = {
 	"export.redacted": {
 		other: "已省略 {count} 个机密值（令牌、密码）。",
 	},
+	"export.turnedOffLeftOut": " 已排除已禁用的插件：{count}。",
 	"export.snippets": { other: "{count} 个 CSS 代码片段" },
 	"export.hotkeys": {
 		other: "{count} 个自定义快捷键",
@@ -346,6 +347,9 @@ export const zh: LocaleMessages = {
 	"settings.skipTurnedOffName": "导入时跳过已禁用的插件",
 	"settings.skipTurnedOffDesc":
 		"导入时不会安装或更新列表中标记为 \"enabled\": false 的插件。已安装的插件保持不变。",
+	"settings.exportOnlyEnabledName": "仅导出已启用的插件",
+	"settings.exportOnlyEnabledDesc":
+		"导出时不把已禁用的插件写入列表和设置文件，其他设备也就不会收到它们。",
 	"settings.applyOnInstallName": "安装时应用设置",
 	"settings.applyOnInstallDesc":
 		"安装插件后，从设置文件中应用其设置。",

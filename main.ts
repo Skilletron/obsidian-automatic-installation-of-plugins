@@ -127,6 +127,7 @@ export default class InstallCommunityPlugins extends Plugin {
 			this.settingsBackup,
 			() => this.settings.syncVaultSetup,
 			() => liveVaultState(this.app),
+			() => this.settings.exportOnlyEnabled,
 		);
 		this.vaultSetupApplier = new VaultSetupApplier(
 			this.app,
@@ -1127,6 +1128,11 @@ class InstallCommunityPluginsSettingTab extends PluginSettingTab {
 				key: "skipTurnedOffOnImport",
 				name: "settings.skipTurnedOffName",
 				desc: "settings.skipTurnedOffDesc",
+			},
+			{
+				key: "exportOnlyEnabled",
+				name: "settings.exportOnlyEnabledName",
+				desc: "settings.exportOnlyEnabledDesc",
 			},
 			{
 				key: "loadSettingsOnInstall",

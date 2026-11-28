@@ -140,6 +140,7 @@ export const pl: LocaleMessages = {
 		many: " Pominięto {count} tajnych wartości (tokeny, hasła).",
 		other: " Pominięto {count} tajnej wartości (tokeny, hasła).",
 	},
+	"export.turnedOffLeftOut": " Pominięte wyłączone wtyczki: {count}.",
 	"export.snippets": {
 		one: "{count} fragment CSS",
 		few: "{count} fragmenty CSS",
@@ -427,6 +428,9 @@ export const pl: LocaleMessages = {
 	"settings.skipTurnedOffName": "Pomijaj wyłączone wtyczki podczas importu",
 	"settings.skipTurnedOffDesc":
 		"Import nie instaluje ani nie aktualizuje wtyczek oznaczonych na liście jako \"enabled\": false. Te już zainstalowane pozostają bez zmian.",
+	"settings.exportOnlyEnabledName": "Eksportuj tylko włączone wtyczki",
+	"settings.exportOnlyEnabledDesc":
+		"Eksport pomija wyłączone wtyczki na liście i w plikach ustawień, więc inne urządzenia ich nie dostaną.",
 	"settings.applyOnInstallName": "Stosuj ustawienia podczas instalacji",
 	"settings.applyOnInstallDesc":
 		"Po zainstalowaniu wtyczki zastosuj jej ustawienia z pliku ustawień.",

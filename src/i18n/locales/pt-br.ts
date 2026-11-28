@@ -138,6 +138,7 @@ export const ptBR: LocaleMessages = {
 		many: " {count} valores secretos (tokens, senhas) foram omitidos.",
 		other: " {count} valores secretos (tokens, senhas) foram omitidos.",
 	},
+	"export.turnedOffLeftOut": " Plugins desativados deixados de fora: {count}.",
 	"export.snippets": {
 		one: "{count} trecho CSS",
 		many: "{count} trechos CSS",
@@ -422,6 +423,9 @@ export const ptBR: LocaleMessages = {
 	"settings.skipTurnedOffName": "Ignorar plugins desativados na importação",
 	"settings.skipTurnedOffDesc":
 		"A importação não instala nem atualiza plugins marcados com \"enabled\": false na lista. Os que você já tem ficam como estão.",
+	"settings.exportOnlyEnabledName": "Exportar apenas plugins ativados",
+	"settings.exportOnlyEnabledDesc":
+		"A exportação deixa os plugins desativados fora da lista e dos arquivos de configurações, então os outros dispositivos não os recebem.",
 	"settings.applyOnInstallName": "Aplicar configurações na instalação",
 	"settings.applyOnInstallDesc":
 		"Após instalar um plugin, aplica as configurações dele a partir do seu arquivo de configurações.",

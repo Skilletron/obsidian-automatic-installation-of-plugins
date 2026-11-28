@@ -57,6 +57,8 @@ export class SetupExporter {
 		private backup?: SettingsBackup,
 		private includeVaultSetup: () => boolean = () => false,
 		private liveVaultState: () => LiveVaultState | null = () => null,
+		// Export leaves turned-off plugins out of the list and settings files.
+		private onlyEnabled: () => boolean = () => false,
 	) {}
 
 	async listInstalledPlugins(): Promise<ExportedPlugin[]> {
@@ -118,8 +120,20 @@ export class SetupExporter {
 		redactedCount: number;
 		message: string;
 	}> {
+		const allInstalled = await this.listInstalledPlugins();
+		// Without the list of enabled plugins there is no telling which are
+		// off, so everything is exported as usual.
+		const enabledIds = this.onlyEnabled() ? await this.readEnabledIds() : null;
+		const onlyIds = enabledIds
+			? new Set(
+					allInstalled
+						.map((plugin) => plugin.pluginId)
+						.filter((id) => enabledIds.has(id)),
+				)
+			: undefined;
 		const { installed, listEntries, settings, redactedCount: pluginSecrets } =
-			await this.collect();
+			await this.collect(false, onlyIds);
+		const turnedOffCount = allInstalled.length - installed.length;
 		let redactedCount = pluginSecrets;
 
 		const listPath = this.fileManager.configPath(PLUGINS_LIST_FILE);
@@ -131,7 +145,9 @@ export class SetupExporter {
 		// instead of dropping them for every synced device.
 		let keptCount = 0;
 		if (this.isMobile()) {
-			const installedIds = new Set(installed.map((p) => p.pluginId));
+			// Turned-off plugins that were left out are still installed here,
+			// so their old entries are not kept either.
+			const installedIds = new Set(allInstalled.map((p) => p.pluginId));
 			const kept = await this.readEntriesNotInstalled(
 				listPath,
 				settingsPath,
@@ -196,6 +212,10 @@ export class SetupExporter {
 			keptCount > 0 ? t("export.kept", { count: keptCount }) : "";
 		const redactedNote =
 			redactedCount > 0 ? t("export.redacted", { count: redactedCount }) : "";
+		const turnedOffNote =
+			turnedOffCount > 0
+				? t("export.turnedOffLeftOut", { count: turnedOffCount })
+				: "";
 		const message =
 			t("export.saved", {
 				count: installed.length,
@@ -205,6 +225,7 @@ export class SetupExporter {
 				settingsFile: PLUGINS_SETTINGS_FILE,
 			}) +
 			keptNote +
+			turnedOffNote +
 			redactedNote +
 			setupNote;
 		logger.info(

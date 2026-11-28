@@ -110,6 +110,7 @@ export const zhTW: LocaleMessages = {
 	"export.redacted": {
 		other: "已略去 {count} 個機密值（權杖、密碼）。",
 	},
+	"export.turnedOffLeftOut": " 已排除已停用的外掛：{count}。",
 	"export.snippets": { other: "{count} 個 CSS 片段" },
 	"export.hotkeys": {
 		other: "{count} 個自訂快捷鍵",
@@ -346,6 +347,9 @@ export const zhTW: LocaleMessages = {
 	"settings.skipTurnedOffName": "匯入時略過已停用的外掛",
 	"settings.skipTurnedOffDesc":
 		"匯入時不會安裝或更新清單中標記為 \"enabled\": false 的外掛。已安裝的外掛維持不變。",
+	"settings.exportOnlyEnabledName": "僅匯出已啟用的外掛",
+	"settings.exportOnlyEnabledDesc":
+		"匯出時不會把已停用的外掛寫入清單和設定檔，其他裝置也就不會收到它們。",
 	"settings.applyOnInstallName": "安裝時套用設定",
 	"settings.applyOnInstallDesc":
 		"安裝外掛後，從設定檔套用其設定。",
