@@ -59,6 +59,7 @@ export const ptBR: LocaleMessages = {
 		other: "{count} plugins estão listados apenas para outros dispositivos.",
 	},
 	"import.keptOff": "Plugins mantidos desativados conforme a lista: {count}.",
+	"import.skippedTurnedOff": "Plugins ignorados por estarem desativados na lista: {count}.",
 	"import.changed": {
 		one: "{count} plugin instalado ou atualizado",
 		many: "{count} plugins instalados ou atualizados",
@@ -137,6 +138,7 @@ export const ptBR: LocaleMessages = {
 		many: " {count} valores secretos (tokens, senhas) foram omitidos.",
 		other: " {count} valores secretos (tokens, senhas) foram omitidos.",
 	},
+	"export.turnedOffLeftOut": " Plugins desativados deixados de fora: {count}.",
 	"export.snippets": {
 		one: "{count} trecho CSS",
 		many: "{count} trechos CSS",
@@ -331,6 +333,9 @@ export const ptBR: LocaleMessages = {
 	"preview.installPinned": "Instalaria @{version}",
 	"preview.installLatest": "Instalaria (última versão estável)",
 	"preview.leftOff": ", deixado desativado",
+	"preview.turnedOffSkip": "Desativado na lista; a importação o ignora",
+	"preview.turnedOffKept": "Desativado na lista; a importação o deixa como está",
+	"preview.notInstalled": "As configurações aguardam a instalação do plugin",
 	"preview.alreadyPinned": "Já está na versão fixada {version}",
 	"preview.wouldChange": "Mudaria {from} → {to}",
 	"preview.unknownVersion": "desconhecida",
@@ -364,6 +369,7 @@ export const ptBR: LocaleMessages = {
 	"preview.badgeRepin": "Mudar versão",
 	"preview.badgeOkPinned": "Fixado, OK",
 	"preview.badgeOtherDevice": "Outro dispositivo",
+	"preview.badgeTurnedOff": "Desativado",
 	"preview.badgeSkip": "Ignorar",
 	"preview.badgeSettings": "Configurações",
 	"preview.badgeNoSettings": "Sem configurações",
@@ -414,6 +420,12 @@ export const ptBR: LocaleMessages = {
 		"Quando o Obsidian iniciar, instala os plugins da sua lista que ainda não estão instalados.",
 	"settings.autoEnableName": "Ativar plugins automaticamente após a instalação",
 	"settings.autoEnableDesc": "Ativa os plugins depois que eles forem instalados.",
+	"settings.skipTurnedOffName": "Ignorar plugins desativados na importação",
+	"settings.skipTurnedOffDesc":
+		"A importação não instala nem atualiza plugins marcados com \"enabled\": false na lista. Os que você já tem ficam como estão.",
+	"settings.exportOnlyEnabledName": "Exportar apenas plugins ativados",
+	"settings.exportOnlyEnabledDesc":
+		"A exportação deixa os plugins desativados fora da lista e dos arquivos de configurações, então os outros dispositivos não os recebem.",
 	"settings.applyOnInstallName": "Aplicar configurações na instalação",
 	"settings.applyOnInstallDesc":
 		"Após instalar um plugin, aplica as configurações dele a partir do seu arquivo de configurações.",

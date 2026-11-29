@@ -48,6 +48,7 @@ export const zh: LocaleMessages = {
 		other: "{count} 个插件仅适用于其他设备。",
 	},
 	"import.keptOff": "已按列表设定将 {count} 个插件保持为禁用状态。",
+	"import.skippedTurnedOff": "已跳过列表中设为禁用的插件：{count} 个。",
 	"import.changed": {
 		other: "已安装或更新 {count} 个插件",
 	},
@@ -109,6 +110,7 @@ export const zh: LocaleMessages = {
 	"export.redacted": {
 		other: "已省略 {count} 个机密值（令牌、密码）。",
 	},
+	"export.turnedOffLeftOut": " 已排除已禁用的插件：{count}。",
 	"export.snippets": { other: "{count} 个 CSS 代码片段" },
 	"export.hotkeys": {
 		other: "{count} 个自定义快捷键",
@@ -264,6 +266,9 @@ export const zh: LocaleMessages = {
 	"preview.installPinned": "将安装 @{version}",
 	"preview.installLatest": "将安装（最新稳定版）",
 	"preview.leftOff": "，保持禁用",
+	"preview.turnedOffSkip": "在列表中已禁用；导入时将跳过",
+	"preview.turnedOffKept": "在列表中已禁用；导入时保持不变",
+	"preview.notInstalled": "插件安装后才会应用设置",
 	"preview.alreadyPinned": "已是固定版本 {version}",
 	"preview.wouldChange": "将更改 {from} → {to}",
 	"preview.unknownVersion": "未知",
@@ -288,6 +293,7 @@ export const zh: LocaleMessages = {
 	"preview.badgeRepin": "重新固定",
 	"preview.badgeOkPinned": "已固定",
 	"preview.badgeOtherDevice": "其他设备",
+	"preview.badgeTurnedOff": "已禁用",
 	"preview.badgeSkip": "跳过",
 	"preview.badgeSettings": "设置",
 	"preview.badgeNoSettings": "无设置",
@@ -338,6 +344,12 @@ export const zh: LocaleMessages = {
 		"Obsidian 启动时，安装列表中尚未安装的插件。",
 	"settings.autoEnableName": "安装后自动启用插件",
 	"settings.autoEnableDesc": "在插件安装后将其启用。",
+	"settings.skipTurnedOffName": "导入时跳过已禁用的插件",
+	"settings.skipTurnedOffDesc":
+		"导入时不会安装或更新列表中标记为 \"enabled\": false 的插件。已安装的插件保持不变。",
+	"settings.exportOnlyEnabledName": "仅导出已启用的插件",
+	"settings.exportOnlyEnabledDesc":
+		"导出时不把已禁用的插件写入列表和设置文件，其他设备也就不会收到它们。",
 	"settings.applyOnInstallName": "安装时应用设置",
 	"settings.applyOnInstallDesc":
 		"安装插件后，从设置文件中应用其设置。",

@@ -3,6 +3,30 @@ import { settingsFromSaved, usedBefore } from "../src/utils/savedSettings";
 import { DEFAULT_SETTINGS, PLUGINS_LIST_FILE, PLUGINS_SETTINGS_FILE } from "../src/types";
 import { createTestVault } from "./helpers";
 
+describe("a new option", () => {
+	it("skipping turned-off plugins is off unless saved", () => {
+		expect(settingsFromSaved(null, false).skipTurnedOffOnImport).toBe(false);
+		expect(
+			settingsFromSaved({ autoInstallPlugins: true }, false)
+				.skipTurnedOffOnImport,
+		).toBe(false);
+		expect(
+			settingsFromSaved({ skipTurnedOffOnImport: true }, false)
+				.skipTurnedOffOnImport,
+		).toBe(true);
+	});
+
+	it("exporting only enabled plugins is off unless saved", () => {
+		expect(settingsFromSaved(null, false).exportOnlyEnabled).toBe(false);
+		expect(
+			settingsFromSaved({ autoInstallPlugins: true }, false).exportOnlyEnabled,
+		).toBe(false);
+		expect(
+			settingsFromSaved({ exportOnlyEnabled: true }, false).exportOnlyEnabled,
+		).toBe(true);
+	});
+});
+
 describe("saved settings", () => {
 	it("uses the new defaults for a new install", () => {
 		expect(settingsFromSaved(null, false)).toEqual(DEFAULT_SETTINGS);

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { Notice } from "obsidian";
 import {
 	isForThisDevice,
+	isTurnedOff,
 	isSafePathSegment,
 	isSafePluginId,
 	normalizeVersion,
@@ -190,5 +191,11 @@ describe("devices and enabled", () => {
 		expect(
 			isForThisDevice({ id: "a", devices: ["desktop", "mobile"] }, true),
 		).toBe(true);
+	});
+
+	it("tells turned-off entries apart", () => {
+		expect(isTurnedOff({ id: "a", enabled: false })).toBe(true);
+		expect(isTurnedOff({ id: "a", enabled: true })).toBe(false);
+		expect(isTurnedOff({ id: "a" })).toBe(false);
 	});
 });

@@ -59,6 +59,7 @@ export const es: LocaleMessages = {
 		other: "{count} complementos están indicados solo para otros dispositivos.",
 	},
 	"import.keptOff": "Complementos que quedan desactivados según la lista: {count}.",
+	"import.skippedTurnedOff": "Complementos omitidos por estar desactivados en la lista: {count}.",
 	"import.changed": {
 		one: "Se instaló o actualizó {count} complemento",
 		many: "Se instalaron o actualizaron {count} complementos",
@@ -138,6 +139,7 @@ export const es: LocaleMessages = {
 		many: " Se omitieron {count} valores secretos (tokens, contraseñas).",
 		other: " Se omitieron {count} valores secretos (tokens, contraseñas).",
 	},
+	"export.turnedOffLeftOut": " Complementos desactivados omitidos: {count}.",
 	"export.snippets": {
 		one: "{count} fragmento CSS",
 		many: "{count} fragmentos CSS",
@@ -330,6 +332,9 @@ export const es: LocaleMessages = {
 	"preview.installPinned": "Se instalaría @{version}",
 	"preview.installLatest": "Se instalaría (última versión estable)",
 	"preview.leftOff": ", quedaría desactivado",
+	"preview.turnedOffSkip": "Desactivado en la lista; la importación lo omite",
+	"preview.turnedOffKept": "Desactivado en la lista; la importación lo deja como está",
+	"preview.notInstalled": "Los ajustes esperan a que se instale el complemento",
 	"preview.alreadyPinned": "Ya está en la versión fijada {version}",
 	"preview.wouldChange": "Cambiaría {from} → {to}",
 	"preview.unknownVersion": "desconocida",
@@ -362,6 +367,7 @@ export const es: LocaleMessages = {
 	"preview.badgeRepin": "Cambiar versión",
 	"preview.badgeOkPinned": "Fijado, al día",
 	"preview.badgeOtherDevice": "Otro dispositivo",
+	"preview.badgeTurnedOff": "Desactivado",
 	"preview.badgeSkip": "Omitir",
 	"preview.badgeSettings": "Ajustes",
 	"preview.badgeNoSettings": "Sin ajustes",
@@ -413,6 +419,12 @@ export const es: LocaleMessages = {
 	"settings.autoEnableName":
 		"Activar complementos automáticamente tras instalarlos",
 	"settings.autoEnableDesc": "Activa los complementos después de instalarlos.",
+	"settings.skipTurnedOffName": "Omitir complementos desactivados al importar",
+	"settings.skipTurnedOffDesc":
+		"La importación no instala ni actualiza los complementos marcados con \"enabled\": false en la lista. Los que ya tienes se quedan como están.",
+	"settings.exportOnlyEnabledName": "Exportar solo los complementos activados",
+	"settings.exportOnlyEnabledDesc":
+		"La exportación deja los complementos desactivados fuera de la lista y de los archivos de ajustes, así que los demás dispositivos no los reciben.",
 	"settings.applyOnInstallName": "Aplicar ajustes al instalar",
 	"settings.applyOnInstallDesc":
 		"Tras instalar un complemento, aplica sus ajustes desde tu archivo de ajustes.",

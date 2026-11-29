@@ -48,6 +48,7 @@ export const ko: LocaleMessages = {
 		other: "플러그인 {count}개는 다른 기기 전용으로 지정되어 있습니다.",
 	},
 	"import.keptOff": "목록 설정에 따라 {count}개를 꺼진 상태로 두었습니다.",
+	"import.skippedTurnedOff": "목록에서 꺼져 있어 건너뛴 플러그인: {count}개.",
 	"import.changed": {
 		other: "플러그인 {count}개를 설치하거나 업데이트했습니다",
 	},
@@ -109,6 +110,7 @@ export const ko: LocaleMessages = {
 	"export.redacted": {
 		other: " 비밀 값 {count}개(토큰, 비밀번호)를 제외했습니다.",
 	},
+	"export.turnedOffLeftOut": " 꺼진 플러그인 제외: {count}개.",
 	"export.snippets": { other: "CSS 스니펫 {count}개" },
 	"export.hotkeys": {
 		other: "사용자 지정 단축키 {count}개",
@@ -264,6 +266,9 @@ export const ko: LocaleMessages = {
 	"preview.installPinned": "@{version} 설치 예정",
 	"preview.installLatest": "설치 예정 (최신 안정 버전)",
 	"preview.leftOff": ", 꺼진 상태 유지",
+	"preview.turnedOffSkip": "목록에서 꺼져 있음. 가져오기에서 건너뜁니다",
+	"preview.turnedOffKept": "목록에서 꺼져 있음. 가져오기에서 그대로 둡니다",
+	"preview.notInstalled": "플러그인이 설치될 때까지 설정은 적용되지 않습니다",
 	"preview.alreadyPinned": "이미 고정 버전 {version}",
 	"preview.wouldChange": "{from} → {to}(으)로 변경 예정",
 	"preview.unknownVersion": "알 수 없음",
@@ -288,6 +293,7 @@ export const ko: LocaleMessages = {
 	"preview.badgeRepin": "다시 고정",
 	"preview.badgeOkPinned": "고정됨",
 	"preview.badgeOtherDevice": "다른 기기",
+	"preview.badgeTurnedOff": "꺼짐",
 	"preview.badgeSkip": "건너뜀",
 	"preview.badgeSettings": "설정",
 	"preview.badgeNoSettings": "설정 없음",
@@ -338,6 +344,12 @@ export const ko: LocaleMessages = {
 		"Obsidian이 시작될 때 목록에 있지만 아직 설치되지 않은 플러그인을 설치합니다.",
 	"settings.autoEnableName": "설치 후 플러그인 자동 활성화",
 	"settings.autoEnableDesc": "플러그인을 설치한 후 켭니다.",
+	"settings.skipTurnedOffName": "가져올 때 꺼진 플러그인 건너뛰기",
+	"settings.skipTurnedOffDesc":
+		"목록에서 \"enabled\": false로 표시된 플러그인은 가져오기에서 설치하거나 업데이트하지 않습니다. 이미 설치된 플러그인은 그대로 둡니다.",
+	"settings.exportOnlyEnabledName": "켜진 플러그인만 내보내기",
+	"settings.exportOnlyEnabledDesc":
+		"내보낼 때 꺼진 플러그인을 목록과 설정 파일에서 제외하므로 다른 기기에는 전달되지 않습니다.",
 	"settings.applyOnInstallName": "설치 시 설정 적용",
 	"settings.applyOnInstallDesc":
 		"플러그인을 설치한 후 설정 파일에서 해당 플러그인의 설정을 적용합니다.",

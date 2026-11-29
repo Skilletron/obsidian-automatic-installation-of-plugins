@@ -201,6 +201,69 @@ describe("SetupPreview with devices and enabled", () => {
 	});
 });
 
+describe("SetupPreview with turned-off plugins skipped", () => {
+	const files = {
+		...installedPlugin("hider", { id: "hider", version: "1.0.0" }, { old: true }),
+		[LIST_PATH]: JSON.stringify([
+			{ id: "dataview" },
+			{ id: "calendar", enabled: false },
+			{ id: "hider", version: "2.0.0", enabled: false },
+		]),
+		[SETTINGS_PATH]: JSON.stringify({
+			calendar: { weekStart: "monday" },
+			hider: { hideStatus: true },
+		}),
+	};
+
+	it("does not count them as installs or re-pins", async () => {
+		const report = await preview(files).buildReport(true, false, true);
+		expect(report?.summary).toMatchObject({
+			install: 1,
+			repin: 0,
+			skip: 0,
+			turnedOff: 2,
+		});
+		expect(report?.rows[0].installAction).toBe("install");
+		expect(report?.rows[1]).toMatchObject({
+			id: "calendar",
+			installAction: "turned-off",
+			settingsAction: "plugin-not-installed",
+		});
+		expect(report?.rows[1].installNote).toContain("Import skips it");
+	});
+
+	it("leaves an installed one as it is, settings still apply", async () => {
+		const report = await preview(files).buildReport(true, false, true);
+		expect(report?.rows[2]).toMatchObject({
+			id: "hider",
+			installAction: "turned-off",
+			settingsAction: "would-apply",
+		});
+		expect(report?.rows[2].installNote).toContain("leaves it as it is");
+		expect(report?.rows[2].settingsNote).toContain("Apply settings");
+		// Only the installed plugin's settings would be written.
+		expect(report?.summary.wouldApplySettings).toBe(1);
+	});
+
+	it("installs and re-pins them when the option is off", async () => {
+		const report = await preview(files).buildReport(true);
+		expect(report?.summary).toMatchObject({
+			install: 2,
+			repin: 1,
+			turnedOff: 0,
+		});
+	});
+
+	it("puts the count into the text report", async () => {
+		const p = preview(files);
+		const report = await p.buildReport(true, false, true);
+		expect(report).not.toBeNull();
+		if (report) {
+			expect(p.formatReportText(report)).toContain("turned off 2");
+		}
+	});
+});
+
 describe("SetupPreview settings changes", () => {
 	it("lists what applying the settings would change", async () => {
 		const vault = createTestVault({

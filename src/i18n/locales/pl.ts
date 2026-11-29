@@ -59,6 +59,7 @@ export const pl: LocaleMessages = {
 		other: "{count} wtyczki jest przeznaczone tylko dla innych urządzeń.",
 	},
 	"import.keptOff": "Pozostawiono wyłączone zgodnie z listą: {count}.",
+	"import.skippedTurnedOff": "Pominięte wtyczki wyłączone na liście: {count}.",
 	"import.changed": {
 		one: "Zainstalowano lub zaktualizowano {count} wtyczkę",
 		few: "Zainstalowano lub zaktualizowano {count} wtyczki",
@@ -139,6 +140,7 @@ export const pl: LocaleMessages = {
 		many: " Pominięto {count} tajnych wartości (tokeny, hasła).",
 		other: " Pominięto {count} tajnej wartości (tokeny, hasła).",
 	},
+	"export.turnedOffLeftOut": " Pominięte wyłączone wtyczki: {count}.",
 	"export.snippets": {
 		one: "{count} fragment CSS",
 		few: "{count} fragmenty CSS",
@@ -335,6 +337,9 @@ export const pl: LocaleMessages = {
 	"preview.installPinned": "Zostanie zainstalowana @{version}",
 	"preview.installLatest": "Zostanie zainstalowana (najnowsza stabilna)",
 	"preview.leftOff": ", pozostanie wyłączona",
+	"preview.turnedOffSkip": "Wyłączona na liście; import ją pominie",
+	"preview.turnedOffKept": "Wyłączona na liście; import zostawi ją bez zmian",
+	"preview.notInstalled": "Ustawienia poczekają, aż wtyczka zostanie zainstalowana",
 	"preview.alreadyPinned": "Już w przypiętej wersji {version}",
 	"preview.wouldChange": "Zostanie zmieniona {from} → {to}",
 	"preview.unknownVersion": "nieznana",
@@ -369,6 +374,7 @@ export const pl: LocaleMessages = {
 	"preview.badgeRepin": "Zmiana wersji",
 	"preview.badgeOkPinned": "Przypięta OK",
 	"preview.badgeOtherDevice": "Inne urządzenie",
+	"preview.badgeTurnedOff": "Wyłączona",
 	"preview.badgeSkip": "Pominięta",
 	"preview.badgeSettings": "Ustawienia",
 	"preview.badgeNoSettings": "Bez ustawień",
@@ -419,6 +425,12 @@ export const pl: LocaleMessages = {
 		"Po uruchomieniu Obsidian instaluj wtyczki z listy, które nie są jeszcze zainstalowane.",
 	"settings.autoEnableName": "Automatycznie włączaj wtyczki po instalacji",
 	"settings.autoEnableDesc": "Włączaj wtyczki po ich zainstalowaniu.",
+	"settings.skipTurnedOffName": "Pomijaj wyłączone wtyczki podczas importu",
+	"settings.skipTurnedOffDesc":
+		"Import nie instaluje ani nie aktualizuje wtyczek oznaczonych na liście jako \"enabled\": false. Te już zainstalowane pozostają bez zmian.",
+	"settings.exportOnlyEnabledName": "Eksportuj tylko włączone wtyczki",
+	"settings.exportOnlyEnabledDesc":
+		"Eksport pomija wyłączone wtyczki na liście i w plikach ustawień, więc inne urządzenia ich nie dostaną.",
 	"settings.applyOnInstallName": "Stosuj ustawienia podczas instalacji",
 	"settings.applyOnInstallDesc":
 		"Po zainstalowaniu wtyczki zastosuj jej ustawienia z pliku ustawień.",

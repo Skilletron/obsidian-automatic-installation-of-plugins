@@ -108,6 +108,7 @@
 }
 
 .community-install-manager-preview-row.is-skip,
+.community-install-manager-preview-row.is-turned-off,
 .community-install-manager-preview-row.is-other-device {
   border-left-color: var(--text-faint);
 }
@@ -181,6 +182,7 @@
 }
 
 .community-install-manager-preview-badge.is-skip,
+.community-install-manager-preview-badge.is-turned-off,
 .community-install-manager-preview-badge.is-other-device {
   background: var(--background-modifier-border);
   color: var(--text-muted);
