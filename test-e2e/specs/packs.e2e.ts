@@ -67,6 +67,14 @@ async function readPack(): Promise<{
 	);
 }
 
+// On mobile a closed window stays in the page for a moment, so the next test
+// must not start while the old one is still there.
+async function waitForPackWindowToClose(): Promise<void> {
+	await browser
+		.$(".community-install-manager-pack-modal")
+		.waitForExist({ reverse: true, timeout: 30 * 1000 });
+}
+
 async function noticeText(): Promise<string> {
 	return browser.executeObsidian(() =>
 		[...document.querySelectorAll(".notice")]
@@ -210,6 +218,7 @@ describe("Setup packs", () => {
 			].find((b) => b.textContent === "Add to my setup and import");
 			button?.click();
 		});
+		await waitForPackWindowToClose();
 		await browser.waitUntil(
 			async () => (await pluginState(HIDER)).loaded,
 			{ timeout: 60 * 1000, timeoutMsg: "the pack's plugin was not installed" },
@@ -249,6 +258,7 @@ describe("Setup packs", () => {
 				.find((b) => b.textContent === "Add to my setup and import")
 				?.click();
 		});
+		await waitForPackWindowToClose();
 		await browser.waitUntil(
 			() =>
 				browser.executeObsidian(({ app }) =>
