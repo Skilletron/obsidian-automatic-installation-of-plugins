@@ -1,7 +1,7 @@
 {
 	"id": "automatic-installation-of-plugins",
 	"name": "Community Install Manager",
-	"version": "1.2.4",
+	"version": "1.2.5",
 	"minAppVersion": "1.0.3",
 	"description": "Move your plugins with their settings, theme, snippets and hotkeys to a new device or vault, or share your whole setup with one link.",
 	"author": "Konstantin Volobuev",

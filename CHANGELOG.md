@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.5] - 2026-12-18
+
+### Changed
+- New plugin description: "Move your plugins with their settings, theme, snippets and hotkeys to a new device or vault, or share your whole setup with one link."
+- README: new introduction, a "Why use it" section, a comparison with Obsidian Sync and copying `.obsidian`, Quick start moved up, and a demo of a full setup import
+
+
 ## [1.2.4] - 2026-11-29
 
 ### Added
