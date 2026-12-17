@@ -1,10 +1,35 @@
 # Community Install Manager
 
-Install, enable, and configure Obsidian community plugins from JSON files in your vault, along with your theme, CSS snippets, hotkeys and Obsidian's own settings. Useful for syncing the same setup across devices or sharing a ready-made configuration.
+**Move your whole Obsidian setup to a new device or vault in a minute — or share it with one link.**
+
+Community plugins with their settings, your theme, CSS snippets, hotkeys, core plugins and Obsidian's own settings, kept as a short, readable list in your vault. Export on one device, preview, import on another.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 Works on desktop and mobile. Tested automatically in desktop Obsidian and in Obsidian for Android; iOS is not covered by the automated tests.
+
+![One import: plugins with their settings, theme, snippets, hotkeys and Obsidian settings](docs/full-setup.gif)
+
+## Why use it
+
+- **New laptop, phone or vault:** one Import instead of finding and setting up 30 plugins by hand
+- **Share your setup with one link:** pick the plugins, put the pack in a gist, and anyone can see what's in it before adding it
+- **Vaults in git:** keep a small JSON list in the repo instead of committing plugin code, and get everything back after `git clone`
+- **Team starter vaults:** everyone starts from the same plugins and settings
+- **No surprises:** pin versions, see every change before it's written, undo the last 10 changes, secrets left out of exports
+
+### How is this different from Obsidian Sync or copying `.obsidian`?
+
+Sync and folder copying move files as they are between your own devices. This plugin keeps your setup as a list you can read, edit, put in git and share: it works for a brand-new vault, for other people, and for repos where plugin files are ignored. It pins versions, can skip plugins per device, and shows exactly what will change first. It works fine alongside Obsidian Sync.
+
+## Quick start
+
+1. On a vault that already has the plugins you want: Command Palette → **Export plugin setup to JSON**
+2. Copy the JSON files from `.obsidian` (or the whole vault config) to another device
+3. There: **Preview plugin setup import**, review the report, then **Import plugin setup from JSON**
+4. Turn on only the automatic options you need in Settings
+
+To share with someone else: **Export shareable setup pack**, put `setup-pack.json` in a gist, send the link. They run **Import setup pack from a link** (see [Sharing your setup](#sharing-your-setup)).
 
 ## What it does
 
@@ -15,23 +40,6 @@ The plugin reads these files in your vault’s `.obsidian` folder:
 - `vault-setup.json` — your Obsidian settings, theme, CSS snippets, custom hotkeys, core plugins with their settings, and bookmarks (optional)
 
 You can **export** your current vault setup into those files, **preview** what an import would do, then **import** on another machine.
-
-Typical uses:
-
-- Keep the same plugins on several computers and your phone or tablet
-- Share a team vault starter setup
-- Bootstrap a new vault from a known list
-- Reinstall community plugins after `git clone` when `.obsidian/plugins/` is gitignored (keep a list JSON in the repo, then Import)
-
-## Security warning
-
-This plugin can download and install other community plugins.
-
-- Only use it with vaults, JSON files and setup packs you trust
-- Review `community-plugins-list.json` before turning on auto-install
-- Installed plugins can access your notes (and more on desktop)
-- Unpinned plugins install the latest suitable release, which may include breaking changes
-- Use at your own risk; the author is not responsible for plugins installed on your behalf
 
 ## Features
 
@@ -63,6 +71,15 @@ The plugin follows Obsidian's language: English, Russian, Ukrainian, German, Fre
 | The link you give to **Import setup pack from a link** | Download that setup pack (GitHub gist and file pages are turned into their raw file) |
 
 No telemetry. Network use happens only when you import, check for updates or load a setup pack (or when auto-install is enabled). The installer avoids calling `api.github.com` so anonymous rate limits are less likely.
+
+## Safety
+
+This plugin installs other community plugins for you, so a list or setup pack decides what ends up in your vault. Installed plugins can read your notes (and do more on desktop), just as when you install them by hand.
+
+- Use lists and setup packs only from people you trust, and check **Preview** before importing
+- Auto-install is off by default; review `community-plugins-list.json` before turning it on
+- Plugins without a pinned version get their latest release, which may include breaking changes
+- The plugin is provided as is under the MIT license
 
 ## Installation
 
@@ -165,13 +182,6 @@ Maps plugin IDs to settings objects applied to each plugin:
 - `bookmarks`: bookmarks as in `bookmarks.json`. Import adds the missing ones and never removes any, so a bookmark deleted on one device stays on the others.
 
 Every part is optional. Export writes them for you when **Sync Obsidian settings, theme, snippets, hotkeys and core plugins** is on, leaving out secrets like it does for plugin settings. Undo puts back snippet files, Obsidian settings, core plugin settings and bookmarks, but it doesn't switch the theme back or undo hotkeys and which core plugins are on.
-
-## Quick start
-
-1. On a vault that already has the plugins you want: Command Palette → **Export plugin setup to JSON**
-2. Copy the JSON files from `.obsidian` (or the whole vault config) to another device
-3. There: **Preview plugin setup import**, review the report, then **Import plugin setup from JSON**
-4. Turn on only the automatic options you need in Settings
 
 ## Commands
 

@@ -3,7 +3,7 @@
 	"name": "Community Install Manager",
 	"version": "1.2.4",
 	"minAppVersion": "1.0.3",
-	"description": "Install, enable, and configure community plugins from a JSON file for syncing vault setups across devices.",
+	"description": "Move your plugins with their settings, theme, snippets and hotkeys to a new device or vault, or share your whole setup with one link.",
 	"author": "Konstantin Volobuev",
 	"authorUrl": "https://github.com/Skilletron",
 	"isDesktopOnly": false
